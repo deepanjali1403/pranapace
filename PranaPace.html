@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>PranaPace — 12-Week Pranayama Research Pacer & Video Studio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2844;
+      --border: #2a3a5e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warm: #fbbf24;
+      --danger: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    header {
+      background: rgba(19, 28, 49, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-weight: 800; color: #0b1120;
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.2px; }
+    .brand span { font-size: 0.75rem; color: var(--muted); display: block; }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); transform: translateY(-1px); }
+    button.primary {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      border-color: transparent;
+      color: #fff;
+    }
+    button.primary:hover { filter: brightness(1.1); }
+    button.record-btn {
+      background: rgba(248, 113, 113, 0.15);
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+    button.record-btn.recording {
+      background: var(--danger);
+      color: #0b1120;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+    .hero {
+      background: linear-gradient(135deg, #131c31 0%, #172542 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .hero h2 { font-size: 1.4rem; margin-bottom: 0.35rem; }
+    .hero p { color: var(--muted); max-width: 650px; font-size: 0.92rem; }
+    .badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .badge {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 900px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+    }
+    .panel h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .control-group { margin-bottom: 0.95rem; }
+    .control-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.45rem 0; font-size: 0.86rem;
+    }
+    .stage-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 520px;
+      position: relative;
+    }
+    .canvas-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #080d1a;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      aspect-ratio: 16 / 10;
+    }
+    .stage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      justify-content: center;
+      margin-top: 1rem;
+      width: 100%;
+    }
+    .status-bar {
+      width: 100%;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.65rem;
+    }
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      overflow-x: auto;
+      margin-bottom: 2rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 680px;
+    }
+    th, td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--accent); font-weight: 700; background: rgba(11, 17, 32, 0.5); }
+    tr:hover td { background: rgba(56, 189, 248, 0.04); }
+    .load-btn {
+      padding: 0.32rem 0.65rem;
+      font-size: 0.78rem;
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+    }
+    body.clean-view header,
+    body.clean-view .hero,
+    body.clean-view .sidebar-panel,
+    body.clean-view .table-card { display: none; }
+    body.clean-view .studio-grid { grid-template-columns: 1fr; }
+    body.clean-view .container { max-width: 960px; padding-top: 0.5rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-logo">PP</div>
+    <div>
+      <h1>PranaPace</h1>
+      <span>12-Week Pranayama Research Pacer &amp; Video Studio</span>
+    </div>
+  </div>
+  <div class="nav-actions">
+    <button id="cleanViewBtn" type="button">Clean View</button>
+    <button id="recordBtn" class="record-btn" type="button">⏺ Record Video</button>
+  </div>
+</header>
+
+<div class="container">
+  <section class="hero">
+    <div>
+      <h2>First Group Intervention Pacer (Nadi Shodhana + Surya Bheda)</h2>
+      <p>Automated visual and acoustic breath pacing for clinical and yogic research protocols. Keeps exact inhale, retention, and exhale counts alongside round tracking so participants never lose count.</p>
+    </div>
+    <div class="badges">
+      <span class="badge">5–6 Days / Week</span>
+      <span class="badge">12-Week Protocol</span>
+      <span class="badge">Offline Ready</span>
+    </div>
+  </section>
+
+  <div class="studio-grid">
+    <!-- Left Settings Panel -->
+    <aside class="panel sidebar-panel">
+      <h3>Protocol Settings</h3>
+
+      <div class="control-group">
+        <label for="presetSelect">Quick Study Preset</label>
+        <select id="presetSelect">
+          <option value="w4_nadi" selected>4-Week: Nadisuddhi (12 Counts • 15 Rounds • 1:1)</option>
+          <option value="w4_surya">4-Week: Surya Bheda (16 Counts • 5 Rounds • 1:1)</option>
+          <option value="w8_nadi">8-Week: Nadisuddhi (12 Counts • 10 Rounds • 1:1:1)</option>
+          <option value="w8_surya">8-Week: Surya Bheda (16 Counts • 10 Rounds • 1:1:1)</option>
+          <option value="w12_nadi">12-Week: Nadisuddhi (16 Counts • 5 Rounds • 1:2:1)</option>
+          <option value="w12_surya">12-Week: Surya Bheda (16 Counts • 15 Rounds • 1:2:1)</option>
+          <option value="custom_10">Custom 10-Count Practice (10 Counts • 15 Rounds • 1:1)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="practiceType">Practice Technique</label>
+        <select id="practiceType">
+          <option value="nadisuddhi" selected>Nadi Shodhana (Alternate Nostril)</option>
+          <option value="suryabheda">Surya Bheda (Right Nostril Inhale)</option>
+        </select>
+      </div>
+
+      <div class="row-2">
+        <div class="control-group">
+          <label for="baseCounts">Base Counts (sec)</label>
+          <input id="baseCounts" type="number" min="4" max="32" value="12" />
+        </div>
+        <div class="control-group">
+          <label for="totalRounds">Total Rounds</label>
+          <input id="totalRounds" type="number" min="1" max="50" value="15" />
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="ratioSelect">Breath Ratio (Inhale : Hold : Exhale)</label>
+        <select id="ratioSelect">
+          <option value="1:0:1" selected>1 : 1 (4-Week Protocol — No Hold)</option>
+          <option value="1:1:1">1 : 1 : 1 (8-Week Protocol — Equal Hold)</option>
+          <option value="1:2:1">1 : 2 : 1 (12-Week Protocol — Double Hold)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="cycleMode">Round Definition</label>
+        <select id="cycleMode">
+          <option value="full" selected>Full Alternate Cycle (L→R + R→L = 1 Round)</option>
+          <option value="half">Simple Cycle (1 Inhale + 1 Exhale = 1 Round)</option>
+        </select>
+      </div>
+
+      <div class="toggle-row">
+        <span>Singing Bowl Chimes &amp; Count Ticks</span>
+        <input id="soundToggle" type="checkbox" checked />
+      </div>
+      <div class="toggle-row">
+        <span>Spoken Voice Guidance (Eyes Closed)</span>
+        <input id="voiceToggle" type="checkbox" checked />
+      </div>
+    </aside>
+
+    <!-- Right Visual Stage -->
+    <main class="panel stage-panel">
+      <div class="canvas-wrap">
+        <canvas id="pacerCanvas" width="800" height="500"></canvas>
+      </div>
+
+      <div class="stage-controls">
+        <button id="startPauseBtn" class="primary" type="button">▶ Start Session</button>
+        <button id="nextRoundBtn" type="button">⏭ Next Round</button>
+        <button id="resetBtn" type="button">↺ Reset</button>
+      </div>
+
+      <div id="statusBar" class="status-bar">
+        Ready: 4-Week Nadisuddhi • 12 Counts • 15 Rounds • Ratio 1:1
+      </div>
+    </main>
+  </div>
+
+  <!-- 12-Week Intervention Table -->
+  <section class="table-card">
+    <h3 style="color: var(--accent); margin-bottom: 0.9rem; font-size: 1rem;">12-Week Research Intervention Schedule (Click to Load into Pacer)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Stage</th>
+          <th>Ratio</th>
+          <th>Nadisuddhi (Nadi Shodhana)</th>
+          <th>Action</th>
+          <th>Surya Bheda Pranayama</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>4-Week</strong></td>
+          <td>1 : 1</td>
+          <td>12 Counts • 15 Rounds</td>
+          <td><button class="load-btn" type="button" onclick="applyPreset('w4_nadi')">Load Stage ↑</button></td>
+          <td>16 Counts • 5 Rounds</td>
+          <td><button class="load-btn" type="button" onclick="applyPreset('w4_surya')">Load Stage ↑</button></td>
+        </tr>
+        <tr>
+          <td><strong>8-Week</strong></td>
+          <td>1 : 1 : 1</td>
+          <td>12 Counts • 10 Rounds</td>
+          <td><button class="load-btn" type="button" onclick="applyPreset('w8_nadi')">Load Stage ↑</button></td>
+          <td>16 Counts • 10 Rounds</td>
+          <td><button class="load-btn" type="button" onclick="applyPreset('w8_surya')">Load Stage ↑</button></td>
+        </tr>
+        <tr>
+          <td><strong>12-Week</strong></td>
+          <td>1 : 2 : 1</td>
+          <td>16 Counts • 5 Rounds</td>
+          <td><button class="load-btn" type="button" onclick="applyPreset('w12_nadi')">Load Stage ↑</button></td>
+          <td>16 Counts • 15 Rounds</td>
+          <td><button class="load-btn" type="button" onclick="applyPreset('w12_surya')">Load Stage ↑</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<script>
+(function() {
+  const canvas = document.getElementById('pacerCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const presetSelect = document.getElementById('presetSelect');
+  const practiceType = document.getElementById('practiceType');
+  const baseCountsInput = document.getElementById('baseCounts');
+  const totalRoundsInput = document.getElementById('totalRounds');
+  const ratioSelect = document.getElementById('ratioSelect');
+  const cycleMode = document.getElementById('cycleMode');
+  const soundToggle = document.getElementById('soundToggle');
+  const voiceToggle = document.getElementById('voiceToggle');
+
+  const startPauseBtn = document.getElementById('startPauseBtn');
+  const nextRoundBtn = document.getElementById('nextRoundBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const cleanViewBtn = document.getElementById('cleanViewBtn');
+  const recordBtn = document.getElementById('recordBtn');
+  const statusBar = document.getElementById('statusBar');
+
+  const PRESETS = {
+    w4_nadi:   { name: '4-Week Nadisuddhi',   tech: 'nadisuddhi', counts: 12, rounds: 15, ratio: '1:0:1' },
+    w4_surya:  { name: '4-Week Surya Bheda',  tech: 'suryabheda', counts: 16, rounds: 5,  ratio: '1:0:1' },
+    w8_nadi:   { name: '8-Week Nadisuddhi',   tech: 'nadisuddhi', counts: 12, rounds: 10, ratio: '1:1:1' },
+    w8_surya:  { name: '8-Week Surya Bheda',  tech: 'suryabheda', counts: 16, rounds: 10, ratio: '1:1:1' },
+    w12_nadi:  { name: '12-Week Nadisuddhi',  tech: 'nadisuddhi', counts: 16, rounds: 5,  ratio: '1:2:1' },
+    w12_surya: { name: '12-Week Surya Bheda', tech: 'suryabheda', counts: 16, rounds: 15, ratio: '1:2:1' },
+    custom_10: { name: 'Custom 10-Count',     tech: 'nadisuddhi', counts: 10, rounds: 15, ratio: '1:0:1' }
+  };
+
+  let state = {
+    running: false,
+    completed: false,
+    currentRound: 1,
+    stepIndex: 0,
+    elapsedInStep: 0,
+    lastSecondSpoken: 0,
+    lastTimestamp: null
+  };
+
+  let audioCtx = null;
+  let audioDest = null;
+  let mediaRecorder = null;
+  let recordedChunks = [];
+  let isRecording = false;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContextClass();
+      audioDest = audioCtx.createMediaStreamDestination();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playTone(freq, duration, volume, type) {
+    if (!soundToggle.checked) return;
+    ensureAudio();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(volume || 0.18, now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (audioDest) gain.connect(audioDest);
+    osc.start(now);
+    osc.stop(now + duration + 0.05);
+  }
+
+  function speakCue(text) {
+    if (!voiceToggle.checked || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 0.95;
+      utter.pitch = 1.0;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {}
+  }
+
+  function buildSteps() {
+    const base = Math.max(2, parseInt(baseCountsInput.value, 10) || 12);
+    const [rIn, rHold, rOut] = ratioSelect.value.split(':').map(Number);
+    const tech = practiceType.value;
+    const fullCycle = cycleMode.value === 'full';
+
+    const steps = [];
+    if (tech === 'nadisuddhi') {
+      steps.push({ phase: 'INHALE', nostril: 'Left Nostril', duration: base * rIn, color: '#38bdf8', scaleFrom: 0.42, scaleTo: 1.0 });
+      if (rHold > 0) {
+        steps.push({ phase: 'HOLD', nostril: 'Both Closed (Kumbhaka)', duration: base * rHold, color: '#fbbf24', scaleFrom: 1.0, scaleTo: 1.0 });
+      }
+      steps.push({ phase: 'EXHALE', nostril: 'Right Nostril', duration: base * rOut, color: '#34d399', scaleFrom: 1.0, scaleTo: 0.42 });
+
+      if (fullCycle) {
+        steps.push({ phase: 'INHALE', nostril: 'Right Nostril', duration: base * rIn, color: '#38bdf8', scaleFrom: 0.42, scaleTo: 1.0 });
+        if (rHold > 0) {
+          steps.push({ phase: 'HOLD', nostril: 'Both Closed (Kumbhaka)', duration: base * rHold, color: '#fbbf24', scaleFrom: 1.0, scaleTo: 1.0 });
+        }
+        steps.push({ phase: 'EXHALE', nostril: 'Left Nostril', duration: base * rOut, color: '#34d399', scaleFrom: 1.0, scaleTo: 0.42 });
+      }
+    } else {
+      steps.push({ phase: 'INHALE', nostril: 'Right Nostril (Surya)', duration: base * rIn, color: '#fb923c', scaleFrom: 0.42, scaleTo: 1.0 });
+      if (rHold > 0) {
+        steps.push({ phase: 'HOLD', nostril: 'Both Closed (Kumbhaka)', duration: base * rHold, color: '#fbbf24', scaleFrom: 1.0, scaleTo: 1.0 });
+      }
+      steps.push({ phase: 'EXHALE', nostril: 'Left Nostril', duration: base * rOut, color: '#34d399', scaleFrom: 1.0, scaleTo: 0.42 });
+    }
+    return steps;
+  }
+
+  function triggerStepAudio(step, isNewRound) {
+    if (step.phase === 'INHALE') playTone(432, 0.9, 0.22, 'sine');
+    else if (step.phase === 'HOLD') playTone(528, 0.7, 0.16, 'triangle');
+    else playTone(324, 1.0, 0.22, 'sine');
+
+    const roundPrefix = isNewRound ? `Round ${state.currentRound}. ` : '';
+    speakCue(`${roundPrefix}${step.phase.toLowerCase()} ${step.nostril}`);
+  }
+
+  function updateStatusText() {
+    const techLabel = practiceType.value === 'nadisuddhi' ? 'Nadisuddhi' : 'Surya Bheda';
+    const base = baseCountsInput.value;
+    const rounds = totalRoundsInput.value;
+    const ratioLabel = ratioSelect.options[ratioSelect.selectedIndex].text.split(' ')[0];
+    if (state.completed) {
+      statusBar.textContent = `Session Complete! ${rounds} Rounds of ${techLabel} finished.`;
+    } else {
+      statusBar.textContent = `${state.running ? 'Active' : 'Ready'}: ${techLabel} • ${base} Counts • Round ${state.currentRound} of ${rounds} • Ratio ${ratioLabel}`;
+    }
+  }
+
+  function renderCanvas() {
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    // Background gradient
+    const bgGrad = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, W * 0.65);
+    bgGrad.addColorStop(0, '#16233d');
+    bgGrad.addColorStop(1, '#080d1a');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    const steps = buildSteps();
+    const step = steps[state.stepIndex] || steps[0];
+    const totalRounds = Math.max(1, parseInt(totalRoundsInput.value, 10) || 15);
+    const techTitle = practiceType.value === 'nadisuddhi' ? 'NADI SHODHANA (NADISUDDHI)' : 'SURYA BHEDA PRANAYAMA';
+
+    // Top Header Info inside Video Canvas
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 16px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(techTitle, W / 2, 38);
+
+    // Round Pill
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+    ctx.beginPath();
+    ctx.roundRect(W / 2 - 115, 52, 230, 34, 17);
+    ctx.fill();
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 17px system-ui, sans-serif';
+    ctx.fillText(`ROUND  ${state.currentRound}  /  ${totalRounds}`, W / 2, 74);
+
+    // Compute progress & radius
+    const progress = state.running || state.elapsedInStep > 0
+      ? Math.min(1, state.elapsedInStep / step.duration)
+      : 0;
+    const smooth = 0.5 - 0.5 * Math.cos(Math.PI * progress);
+    const scale = step.scaleFrom + (step.scaleTo - step.scaleFrom) * smooth;
+    const maxR = 132;
+    const radius = maxR * scale;
+    const cx = W / 2;
+    const cy = H / 2 + 18;
+
+    // Outer Guide Ring
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(cx, cy, maxR, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Progress Arc
+    ctx.strokeStyle = step.color;
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.arc(cx, cy, maxR + 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
+    ctx.stroke();
+
+    // Breathing Orb
+    const orbGrad = ctx.createRadialGradient(cx, cy, 10, cx, cy, radius);
+    orbGrad.addColorStop(0, step.color);
+    orbGrad.addColorStop(1, 'rgba(15, 23, 42, 0.35)');
+    ctx.fillStyle = orbGrad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Count Number inside Orb
+    const currentCount = state.completed
+      ? '✓'
+      : Math.min(step.duration, Math.floor(state.elapsedInStep) + 1);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 58px system-ui, sans-serif';
+    ctx.fillText(state.running || state.elapsedInStep > 0 ? String(currentCount) : String(step.duration), cx, cy + 18);
+
+    // Phase & Nostril Labels Below Orb
+    ctx.fillStyle = step.color;
+    ctx.font = '800 24px system-ui, sans-serif';
+    ctx.fillText(state.completed ? 'SESSION COMPLETE' : step.phase, cx, H - 56);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '500 17px system-ui, sans-serif';
+    ctx.fillText(state.completed ? 'Relax and breathe naturally' : `${step.nostril}  •  ${step.duration} Counts`, cx, H - 26);
+  }
+
+  function tick(timestamp) {
+    if (!state.running) {
+      renderCanvas();
+      return;
+    }
+    if (!state.lastTimestamp) state.lastTimestamp = timestamp;
+    const dt = (timestamp - state.lastTimestamp) / 1000;
+    state.lastTimestamp = timestamp;
+    state.elapsedInStep += dt;
+
+    const steps = buildSteps();
+    const step = steps[state.stepIndex];
+    const secFloor = Math.floor(state.elapsedInStep) + 1;
+
+    if (secFloor > state.lastSecondSpoken && secFloor <= step.duration) {
+      state.lastSecondSpoken = secFloor;
+      if (secFloor > 1) playTone(660, 0.08, 0.06, 'sine');
+    }
+
+    if (state.elapsedInStep >= step.duration) {
+      state.elapsedInStep = 0;
+      state.lastSecondSpoken = 0;
+      state.stepIndex++;
+
+      if (state.stepIndex >= steps.length) {
+        state.stepIndex = 0;
+        const totalRounds = Math.max(1, parseInt(totalRoundsInput.value, 10) || 15);
+        if (state.currentRound >= totalRounds) {
+          state.running = false;
+          state.completed = true;
+          startPauseBtn.textContent = '▶ Start Session';
+          playTone(528, 1.8, 0.25, 'sine');
+          speakCue('Session complete. Relax.');
+          updateStatusText();
+          renderCanvas();
+          if (isRecording) stopRecording();
+          return;
+        } else {
+          state.currentRound++;
+          triggerStepAudio(steps[0], true);
+        }
+      } else {
+        triggerStepAudio(steps[state.stepIndex], false);
+      }
+      updateStatusText();
+    }
+
+    renderCanvas();
+    requestAnimationFrame(tick);
+  }
+
+  function startSession() {
+    ensureAudio();
+    if (state.completed) resetSession();
+    state.running = true;
+    state.lastTimestamp = null;
+    startPauseBtn.textContent = '⏸ Pause';
+    if (state.elapsedInStep === 0 && state.lastSecondSpoken === 0) {
+      const steps = buildSteps();
+      state.lastSecondSpoken = 1;
+      triggerStepAudio(steps[state.stepIndex], state.stepIndex === 0);
+    }
+    updateStatusText();
+    requestAnimationFrame(tick);
+  }
+
+  function pauseSession() {
+    state.running = false;
+    state.lastTimestamp = null;
+    startPauseBtn.textContent = '▶ Resume';
+    updateStatusText();
+    renderCanvas();
+  }
+
+  function resetSession() {
+    state.running = false;
+    state.completed = false;
+    state.currentRound = 1;
+    state.stepIndex = 0;
+    state.elapsedInStep = 0;
+    state.lastSecondSpoken = 0;
+    state.lastTimestamp = null;
+    startPauseBtn.textContent = '▶ Start Session';
+    updateStatusText();
+    renderCanvas();
+  }
+
+  window.applyPreset = function(key) {
+    const p = PRESETS[key];
+    if (!p) return;
+    presetSelect.value = key;
+    practiceType.value = p.tech;
+    baseCountsInput.value = p.counts;
+    totalRoundsInput.value = p.rounds;
+    ratioSelect.value = p.ratio;
+    resetSession();
+  };
+
+  function startRecording() {
+    ensureAudio();
+    resetSession();
+    recordedChunks = [];
+    const canvasStream = canvas.captureStream(30);
+    const tracks = [...canvasStream.getVideoTracks()];
+    if (audioDest && audioDest.stream.getAudioTracks().length > 0) {
+      tracks.push(...audioDest.stream.getAudioTracks());
+    }
+    const combinedStream = new MediaStream(tracks);
+    try {
+      mediaRecorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm' });
+    } catch (e) {
+      mediaRecorder = new MediaRecorder(combinedStream);
+    }
+    mediaRecorder.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+    };
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(recordedChunks, { type: 'video/webm' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `PranaPace_${baseCountsInput.value}Counts_${totalRoundsInput.value}Rounds.webm`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+    mediaRecorder.start();
+    isRecording = true;
+    recordBtn.classList.add('recording');
+    recordBtn.textContent = '⏹ Stop & Save Video';
+    startSession();
+  }
+
+  function stopRecording() {
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+      mediaRecorder.stop();
+    }
+    isRecording = false;
+    recordBtn.classList.remove('recording');
+    recordBtn.textContent = '⏺ Record Video';
+  }
+
+  startPauseBtn.addEventListener('click', () => {
+    if (state.running) pauseSession();
+    else startSession();
+  });
+
+  nextRoundBtn.addEventListener('click', () => {
+    const totalRounds = Math.max(1, parseInt(totalRoundsInput.value, 10) || 15);
+    if (state.currentRound < totalRounds) {
+      state.currentRound++;
+      state.stepIndex = 0;
+      state.elapsedInStep = 0;
+      state.lastSecondSpoken = 0;
+      updateStatusText();
+      renderCanvas();
+    }
+  });
+
+  resetBtn.addEventListener('click', resetSession);
+  presetSelect.addEventListener('change', (e) => window.applyPreset(e.target.value));
+  [practiceType, baseCountsInput, totalRoundsInput, ratioSelect, cycleMode].forEach((el) => {
+    el.addEventListener('change', resetSession);
+  });
+
+  cleanViewBtn.addEventListener('click', () => {
+    document.body.classList.toggle('clean-view');
+    cleanViewBtn.textContent = document.body.classList.contains('clean-view') ? 'Exit Clean View' : 'Clean View';
+  });
+
+  recordBtn.addEventListener('click', () => {
+    if (isRecording) {
+      pauseSession();
+      stopRecording();
+    } else {
+      startRecording();
+    }
+  });
+
+  updateStatusText();
+  renderCanvas();
+})();
+</script>
+</body>
+</html>
